@@ -1,5 +1,7 @@
 # BitDogLab Pico Retro Game
 
+### Link do Repositório Original: https://github.com/BitDogLab/BitDogLab/tree/main/softwares/pico-game
+
 <img src="./readme-pictures/BitDogLab-PicoGame.png" width=50% height=50%>
 
 Torne sua BitDogLab em uma ferramenta de desenvolvimento de jogos de video game. 
