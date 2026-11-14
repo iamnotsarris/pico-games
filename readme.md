@@ -1,10 +1,8 @@
 # BitDogLab Pico Retro Game
 
-### Link do Repositório Original: https://github.com/BitDogLab/BitDogLab/tree/main/softwares/pico-game
-
 <img src="./readme-pictures/BitDogLab-PicoGame.png" width=50% height=50%>
 
-Torne sua BitDogLab em uma ferramenta de desenvolvimento de jogos de video game. 
+Torne sua BitDogLab em uma ferramenta de desenvolvimento de jogos de video game.
 
 :warning: Caso queria somente carregar o firmware direto na bitdoglab com todos os arquivos do pico-game já embarcados, execute os passos do [manual de gravação de firwmare](https://github.com/BitDogLab/BitDogLab/tree/main/doc#grava%C3%A7%C3%A3o-do-firmware) e grave o firmware contido [na pasta build](https://github.com/BitDogLab/BitDogLab/blob/main/softwares/pico-game/build/) listado abaixo (raspberry pi pico ou raspberry pi pico W) :warning:
 
@@ -17,7 +15,7 @@ Adaptamos os controles da BitDogLab (joystick analógico, botões e buzzer) e po
 
 - PicoPong.py: Um jogo simples do tipo Pong
 - PicoInvaders.py: A simplified Space Invaders game
-     - PicoInvadersPnp: Space Invaders por Print N'Play ([código fonte original](https://github.com/printnplay/Pico-MicroPython))
+  - PicoInvadersPnp: Space Invaders por Print N'Play ([código fonte original](https://github.com/printnplay/Pico-MicroPython))
 - PicoSnake.py: Jogo da cobra feitor por Twan37 ([código fonte original](https://github.com/Twan37/PicoSnake))
 - PicoDino.py: Jogo do dinossauro (parecido com o do google chrome quando está sem internet) por tyrkelko
 - Pico2048.py: Jogo 2048 feito por tyrkelko
@@ -25,13 +23,38 @@ Adaptamos os controles da BitDogLab (joystick analógico, botões e buzzer) e po
 - PicoFullSpeed.py: Jogo de corrida de moto feito por Kuba & Stepan ([código fonte original](https://github.com/Hellmole/Raspberry-pi-pico-games))
 - PicoLunarModule.py: Jogo de pouso de capsula lunar feitor por Kuba & Stepan ([código fonte original](https://github.com/Hellmole/Raspberry-pi-pico-games))
 - PicoGame.py: Uma classe facil de usar para escrever jogos para Raspberry Pi Pico RetroGaming System (usado por alguns games listados acima)
-ss1306py.py: Driver oficial em MicroPython do OLED display SSD1306 (interfaces I2C e SPI)
+  ss1306py.py: Driver oficial em MicroPython do OLED display SSD1306 (interfaces I2C e SPI)
 
 Fonte base da maioria dos games portados para o bitdoglab: [Raspberry Pi Pico RetroGaming System](https://github.com/YouMakeTech/PicoRetroGamingSystem)
 
 O porte do controle, botões e buzzer foi feito por [Juliano Oliveira](https://github.com/jrfo-hwit)
 
 Antes de começar a executar o tutorial sugiro passar antes pelo [manual do BitDogLab](https://github.com/BitDogLab/BitDogLab/tree/main/doc) que vai te ajudar a entender como montar a placa e preparar a mesma para receber os códigos em microphyton dos jogos portados nesse repositório.
+
+## Como carregar o Firmware
+
+Para instalar o firmware na sua placa (Raspberry Pi Pico), o processo é muito simples e não exige compilação, apenas copiar e arrastar o arquivo:
+
+**1. Baixe o arquivo de firmware:**
+
+- Se a sua placa for uma **Raspberry Pi Pico** padrão, baixe o arquivo [pico-game-rpi-pico.uf2](https://micropython.org/download/RPI_PICO/).
+- Se a sua placa for uma **Raspberry Pi Pico W** (com Wi-Fi), baixe o arquivo [pico-game-w.uf2](https://micropython.org/download/RPI_PICO/).
+  _O mesmo arquivo de firmware está disponível na pasta `/firmware` do projeto._
+
+**2. Acione o modo bootload (BOOTSEL) da placa:**
+
+- Desconecte o cabo USB da placa.
+- Pressione e **mantenha pressionado o botão `BOOTSEL`** (o botão branco na placa Raspberry Pi Pico).
+- Enquanto segura o botão, conecte o cabo USB ao computador.
+- Solte o botão `BOOTSEL`.
+
+**3. Grave o firmware:**
+
+- Após soltar o botão, o computador reconhecerá a placa como uma unidade de disco USB (pen drive) chamada **`RPI-RP2`**.
+- Abra essa unidade e **arraste o arquivo `.uf2`** que você baixou para dentro dela (ou copie e cole).
+- Assim que a transferência terminar, a placa reiniciará automaticamente e o firmware estará gravado. A unidade `RPI-RP2` desaparecerá do seu computador.
+
+> 💡 **Dica de Ouro:** Como os arquivos `.uf2` acima já possuem todos os jogos e arquivos de suporte embarcados, **você pode pular diretamente para a diversão!** Não é necessário enviar os arquivos `.py` manualmente pelo Thonny se você usou esses firmwares prontos. Se você gravou um MicroPython puro (baixado do site oficial), aí sim siga para o tópico "Como carregar os jogos" abaixo para enviar os scripts pelo Thonny.
 
 ## Como carregar os jogos
 
